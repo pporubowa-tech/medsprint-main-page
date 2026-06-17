@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Golos Text',system-ui,sans-serif;color:#102747;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @keyframes pulsering{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+  #acc-track::-webkit-scrollbar{display:none}
+  #team-track::-webkit-scrollbar{display:none}
+  .client-cell img{transition:filter .28s ease,opacity .28s ease}
+  .client-cell:hover img{filter:none !important;opacity:1 !important}
+  details > summary{list-style:none}
+  details > summary::-webkit-details-marker{display:none}
+  .faq-plus{transition:transform .25s ease}
+  details[open] .faq-plus{transform:rotate(45deg)}
+</style>
+<script>
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-acc-nav]'); if(!b) return;
+    var track=document.getElementById('acc-track'); if(!track) return;
+    var card=track.querySelector('article');
+    var step=card?card.offsetWidth+24:360;
+    track.scrollBy({left:(b.getAttribute('data-acc-nav')==='next'?1:-1)*step,behavior:'smooth'});
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-team-nav]'); if(!b) return;
+    var track=document.getElementById('team-track'); if(!track) return;
+    var card=track.querySelector('article');
+    var step=card?card.offsetWidth+24:300;
+    track.scrollBy({left:(b.getAttribute('data-team-nav')==='next'?1:-1)*step,behavior:'smooth'});
+  });
+  (function(){
+    var el=null,sx=0,sl=0;
+    document.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse') return;
+      var t=e.target.closest('[data-drag-scroll]'); if(!t) return;
+      if(e.target.closest('button,a')) return;
+      el=t;sx=e.clientX;sl=t.scrollLeft;t.style.cursor='grabbing';
+    });
+    document.addEventListener('pointermove',function(e){
+      if(!el) return; el.scrollLeft=sl-(e.clientX-sx);
+    });
+    document.addEventListener('pointerup',function(){ if(el){el.style.cursor='grab';el=null;} });
+  })();
+  document.addEventListener('submit',function(e){
+    var f=e.target.closest('[data-feedback]'); if(!f) return;
+    e.preventDefault();
+    var fields=f.querySelector('[data-feedback-fields]');
+    var ok=f.querySelector('[data-feedback-success]');
+    if(fields) fields.style.display='none';
+    if(ok) ok.style.display='block';
+  });
+</script>
+</helmet>
+
+<div style="width:100%;background:#f4f7fb;overflow-x:hidden">
+
+  <!-- ===== HEADER (dark navy, faithful to medsprint.ru) ===== -->
+  <header style="background:#0a1f3d;position:sticky;top:0;z-index:30">
+    <div style="max-width:1280px;margin:0 auto;padding:0 28px;height:84px;display:flex;align-items:center;justify-content:space-between;gap:28px">
+
+      <!-- logo -->
+      <a href="#" style="display:flex;align-items:center;gap:13px;flex:0 0 auto">
+        <img src="assets/medsprint-logo.png" alt="МедСпринт" style="height:40px;width:auto;display:block" />
+        <span style="font-size:12px;font-weight:600;color:#9fb4d4;letter-spacing:.4px;text-transform:uppercase;line-height:1.25;max-width:96px">медицинский маркетинг</span>
+      </a>
+
+      <!-- main nav -->
+      <nav style="display:flex;align-items:center;gap:25px;font-size:15px;font-weight:500;color:#dfe8f5;white-space:nowrap">
+        <a href="#" style-hover="color:#fff">Услуги</a>
+        <a href="#" style-hover="color:#fff">Кейсы</a>
+        <a href="#" style-hover="color:#fff">Блог</a>
+        <a href="#" style-hover="color:#fff">О нас</a>
+        <a href="#" style-hover="color:#fff">Контакты</a>
+        <a href="#" style-hover="color:#fff">Вакансии</a>
+        <a href="#" style-hover="color:#fff">Акции</a>
+      </nav>
+
+      <!-- right cluster -->
+      <div style="display:flex;align-items:center;gap:18px;flex:0 0 auto">
+        <!-- messengers -->
+        <div style="display:flex;align-items:center;gap:9px">
+          <a href="#" title="WhatsApp" style="width:34px;height:34px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center" style-hover="opacity:.85">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.18c-.25.69-1.46 1.32-2 1.36-.51.05-.99.23-3.35-.7-2.83-1.11-4.63-3.99-4.77-4.18-.14-.18-1.14-1.52-1.14-2.9s.72-2.06 .98-2.34c.25-.28.55-.35.74-.35l.53.01c.17 0 .4-.06.62.48.25.6.85 2.07.92 2.22.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.18.69-.8.87-1.08.18-.28.36-.23.61-.14.25.09 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.66-.18 1.35Z"/></svg>
+          </a>
+          <a href="#" title="Telegram" style="width:34px;height:34px;border-radius:50%;background:#229ed9;display:flex;align-items:center;justify-content:center" style-hover="opacity:.85">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.5 18.9 19.3c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.97 13.4l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5L20.63 3.1c.84-.31 1.57.2 1.31 1.4Z"/></svg>
+          </a>
+          <a href="#" title="Max" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2D7DFF 0%,#7A4DFF 55%,#A93BFF 100%)" style-hover="opacity:.85">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 18V7.2c0-.5.6-.75.96-.4L12 12.6l6.04-5.8c.36-.35.96-.1.96.4V18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div style="width:1px;height:30px;background:rgba(255,255,255,.16)"></div>
+
+        <!-- phone + cta -->
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+          <a href="tel:+74950155235" style="font-size:18px;font-weight:700;color:#fff;letter-spacing:.2px;line-height:1">+7 (495) 015-5235</a>
+          <a href="#" style="font-size:13px;font-weight:500;color:#2b7fff;border-bottom:1px dashed rgba(43,127,255,.6);line-height:1" style-hover="color:#5c9dff">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PROMO TICKER ===== -->
+  <div style="background:#e8443c;color:#fff;overflow:hidden;white-space:nowrap;position:relative">
+    <div style="display:inline-flex;gap:48px;padding:10px 0;animation:ticker 38s linear infinite;font-size:13.5px;font-weight:600;will-change:transform">
+      <span>🔥 АКЦИЯ! Новым клиентам — AI-консультант в подарок при заказе сайта (50 000 ₽)</span>
+      <span>🔥 Публикация в издании с 3 млн читателей в подарок (25 000 ₽)</span>
+      <span>🔥 Аудит сайта в подарок при старте SEO (15 000 ₽)</span>
+      <span>🔥 Топ-10 Яндекса за 7 дней — бесплатный тест-драйв</span>
+      <span>🔥 АКЦИЯ! Новым клиентам — AI-консультант в подарок при заказе сайта (50 000 ₽)</span>
+      <span>🔥 Публикация в издании с 3 млн читателей в подарок (25 000 ₽)</span>
+      <span>🔥 Аудит сайта в подарок при старте SEO (15 000 ₽)</span>
+      <span>🔥 Топ-10 Яндекса за 7 дней — бесплатный тест-драйв</span>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(160deg,#0c2a52 0%,#143b73 55%,#1d6fe0 130%);color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-120px;right:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(116,179,255,.32),transparent 70%)"></div>
+    <div style="position:absolute;bottom:-160px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(45,142,224,.28),transparent 70%)"></div>
+    <div style="max-width:1240px;margin:0 auto;padding:78px 32px 70px;position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;margin-bottom:24px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#5cffb1"></span> Более 12 лет на рынке медицинского маркетинга
+        </div>
+        <h1 style="font-size:50px;line-height:1.06;font-weight:800;letter-spacing:-1.2px;margin-bottom:20px;text-wrap:balance">Медицинский маркетинг, который приводит <span style="color:#74b3ff">пациентов</span>, а не клики</h1>
+        <p style="font-size:18px;line-height:1.55;color:#cfe0f5;max-width:520px;margin-bottom:24px">Сайты, SEO и реклама клиник под ключ. Считаем результат в записях и выручке — и отвечаем за него.</p>
+
+        <!-- УТП -->
+        <div style="display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:32px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="flex:0 0 auto;color:#5cffb1;font-size:15px;font-weight:800">✓</span>
+            <span style="font-size:14.5px;font-weight:500;color:#cfe0f5">12+ лет только в медицине</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="flex:0 0 auto;color:#5cffb1;font-size:15px;font-weight:800">✓</span>
+            <span style="font-size:14.5px;font-weight:500;color:#cfe0f5">Сквозная аналитика до выручки</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="flex:0 0 auto;color:#5cffb1;font-size:15px;font-weight:800">✓</span>
+            <span style="font-size:14.5px;font-weight:500;color:#cfe0f5">Работа по договору и KPI</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="flex:0 0 auto;color:#5cffb1;font-size:15px;font-weight:800">✓</span>
+            <span style="font-size:14.5px;font-weight:500;color:#cfe0f5">ИИ-продавец и приём заявок 24/7</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <button style="background:#1d6fe0;color:#fff;border:none;border-radius:11px;padding:16px 28px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(29,111,224,.45)" style-hover="background:#3b86f0">Получить стратегию роста</button>
+          <button style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:11px;padding:16px 28px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer" style-hover="background:rgba(255,255,255,.18)">Смотреть кейсы</button>
+        </div>
+        <div style="display:flex;gap:40px;margin-top:44px">
+          <div><div style="font-size:34px;font-weight:800;color:#74b3ff">12+</div><div style="font-size:13.5px;color:#aec6e6">лет опыта</div></div>
+          <div><div style="font-size:34px;font-weight:800;color:#74b3ff">120+</div><div style="font-size:13.5px;color:#aec6e6">проектов</div></div>
+          <div><div style="font-size:34px;font-weight:800;color:#74b3ff">5 лет</div><div style="font-size:13.5px;color:#aec6e6">средний срок с клиентом</div></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px;backdrop-filter:blur(6px)">
+        <div style="font-size:13px;font-weight:700;color:#74b3ff;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Спецпредложение июня</div>
+        <div style="font-size:22px;font-weight:800;margin-bottom:8px;line-height:1.2">Бесплатная стратсессия с руководителем</div>
+        <p style="font-size:14.5px;color:#cfe0f5;line-height:1.5;margin-bottom:18px">За 1 час составим план точечных действий по вашему сайту и рекламе — как за месяц вырасти на 30–50%.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+          <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#e7f0fc"><span style="color:#5cffb1;font-weight:800">✓</span> Простым языком</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#e7f0fc"><span style="color:#5cffb1;font-weight:800">✓</span> Бесплатно</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#e7f0fc"><span style="color:#5cffb1;font-weight:800">✓</span> Готовый план на руки</li>
+        </ul>
+        <input placeholder="Ваш телефон" style="width:100%;background:rgba(255,255,255,.95);border:none;border-radius:9px;padding:14px 16px;font-family:inherit;font-size:15px;margin-bottom:10px;color:#102747" />
+        <button style="width:100%;background:#e8443c;color:#fff;border:none;border-radius:9px;padding:15px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer" style-hover="background:#cf382f">Получить готовую стратегию</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== АКЦИИ ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:74px 28px 30px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#e8443c;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">
+          <span style="width:24px;height:2px;background:#e8443c"></span> Выгодные предложения
+        </div>
+        <h2 style="font-size:38px;font-weight:800;letter-spacing:-.8px;color:#0a1f3d">Действующие акции</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #ffd9d6;color:#e8443c;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700">
+          <span style="width:8px;height:8px;border-radius:50%;background:#e8443c"></span> Все акции до 30 июня
+        </div>
+        <div style="display:flex;gap:9px">
+          <button data-acc-nav="prev" aria-label="Назад" style="width:46px;height:46px;border-radius:50%;border:1px solid #d9e2f0;background:#fff;color:#0a1f3d;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#0a1f3d;color:#fff;border-color:#0a1f3d">‹</button>
+          <button data-acc-nav="next" aria-label="Вперёд" style="width:46px;height:46px;border-radius:50%;border:1px solid #d9e2f0;background:#fff;color:#0a1f3d;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#0a1f3d;color:#fff;border-color:#0a1f3d">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="acc-track" data-drag-scroll style="cursor:grab;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:none">
+
+      <!-- card 1 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/actions/sayt-ai-prodavec-v-podarok.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#e8443c;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">до 30 июня</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">AI-консультант в подарок при заказе сайта</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">AI-продавец (разработка и установка 50 000 ₽) закрывает посетителей на запись к врачу круглосуточно — бесплатно при заказе.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- card 2 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/actions/kopiraiting-publikaciya-v-podarok.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#e8443c;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">до 30 июня</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">Публикация в издании с 3 млн читателей</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Бесплатная публикация экспертной статьи в партнёрском медицинском издании при заказе текстов для сайта. Стоимость публикации — 25 000 ₽.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- card 3 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/actions/bystroe-seo-test-draiv.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#e8443c;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">до 30 июня</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">Топ-10 Яндекса за 7 дней</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Покажем реальный рост позиций по вашим запросам за неделю — ещё до заключения договора. Ничего не платите, пока не убедитесь в результате сами.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- card 4 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/actions/yandeks.direkt-audit-reklamy-ili-analitiki-v-podarok.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#e8443c;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">до 30 июня</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">Яндекс.Директ — аудит в подарок</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">При старте рекламы проведём аудит и покажем реальную картину. Что именно разбираем — зависит от вашей ситуации.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- card 5 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/actions/seo-audit-sayta-v-podarok.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#e8443c;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">до 30 июня</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">SEO-аудит сайта бесплатно при старте SEO</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Перед стартом подготовим детальный SEO-аудит вашего сайта. Стоимость аудита — 15 000 ₽ — для вас составит 0 ₽.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- card 6 -->
+      <article style="flex:0 0 calc((100% - 48px)/3);min-width:300px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,31,61,.08);display:flex;flex-direction:column" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.16)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/images/services/ai-consultant-11.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#1d6fe0;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:7px">Осталось 3 места</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18.5px;font-weight:800;line-height:1.28;color:#0a1f3d;margin-bottom:10px">ИИ-продавец для клиник и салонов</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Записывает клиентов 24/7. Увеличивает конверсию на 30% и выше! Базовая версия за 35 000 ₽.</p>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.5px;color:#1d6fe0;text-transform:uppercase" style-hover="gap:12px">Подробнее →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== НАШИ КЛИЕНТЫ ===== -->
+  <section style="background:#fff;border-bottom:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:60px 28px">
+      <div style="text-align:center;margin-bottom:40px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">
+          Нам доверяют
+        </div>
+        <h2 style="font-size:34px;font-weight:800;letter-spacing:-.6px;color:#0a1f3d">Наши клиенты</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px">
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/renewal.png" alt="Renewal" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/apteki_stolichki_logo2.png" alt="Аптеки Столички" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/gazprom_neft.png" alt="Газпром нефть" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/gmsclinic_logo2.png" alt="GMS Clinic" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/naran.png" alt="Клиника Наран" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/mc-aleksandrovskogo.png" alt="МЦ Александровского" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/atribeaute-med.png" alt="Atribeaute" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/family.png" alt="Фэмили" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/new-lab.png" alt="Новая лаборатория" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/elta.png" alt="ЭЛТА" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/dnk-technology.png" alt="ДНК-Технология" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/merck.png" alt="Merck" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/evocom.png" alt="Эволюция комфорта" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/bianca_lux_logo2.png" alt="Бьянка Люкс" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+        <div class="client-cell" style="aspect-ratio:5/3;border:1px solid #eef2f8;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px"><img src="https://medsprint.ru/assets/images/clients/tibet_logo2.png" alt="Клиника Тибет" style="max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.72" style-hover="filter:none;opacity:1" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОНИМАЕМ ВАС (специфика медицины) ===== -->
+  <section style="background:#f4f7fb;border-top:1px solid #e7edf6;margin-top:30px">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:44px">
+        <div style="max-width:680px">
+          <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+            <span style="width:24px;height:2px;background:#1d6fe0"></span> Специфика медицины
+          </div>
+          <h2 style="font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#0a1f3d;text-wrap:balance">Знаем боли медбизнеса — и закрываем каждую</h2>
+        </div>
+        <p style="max-width:340px;font-size:16px;line-height:1.6;color:#56688a">12 лет только в медицине: видим проблему раньше, чем она ударит по записи и выручке.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+
+        <!-- pain 1 -->
+        <div style="background:#fff;border:1px solid #e7edf6;border-radius:18px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:#ffeceb;color:#e8443c;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;line-height:1.32">«Сезонные провалы по записи»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid #eef2f8;display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#1d6fe0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#56688a">Прогнозируем спрос по нишам и заранее усиливаем каналы под спад, а не реагируем постфактум.</p>
+          </div>
+        </div>
+
+        <!-- pain 2 -->
+        <div style="background:#fff;border:1px solid #e7edf6;border-radius:18px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:#ffeceb;color:#e8443c;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;line-height:1.32">«Заявки дорогие и нецелевые»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid #eef2f8;display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#1d6fe0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#56688a">Настраиваем кампании на конкретные услуги и платёжеспособную аудиторию — бюджет идёт на целевые заявки, а не на пустой трафик.</p>
+          </div>
+        </div>
+
+        <!-- pain 3 -->
+        <div style="background:#fff;border:1px solid #e7edf6;border-radius:18px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:#ffeceb;color:#e8443c;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;line-height:1.32">«Реклама медицины — сплошные запреты»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid #eef2f8;display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#1d6fe0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#56688a">Знаем требования модерации и закон о рекламе медуслуг — кампании проходят с первого раза.</p>
+          </div>
+        </div>
+
+        <!-- pain 4 -->
+        <div style="background:#fff;border:1px solid #e7edf6;border-radius:18px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:#ffeceb;color:#e8443c;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;line-height:1.32">«Уходят к конкурентам на этапе выбора»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid #eef2f8;display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#1d6fe0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#56688a">Работаем с репутацией и продвигаем клинику в рекомендациях ИИ через GEO — закрываем возражения пациента ещё до первого звонка.</p>
+          </div>
+        </div>
+
+        <!-- pain 5 -->
+        <div style="background:#fff;border:1px solid #e7edf6;border-radius:18px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:#ffeceb;color:#e8443c;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;line-height:1.32">«Заявки теряются у администраторов»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid #eef2f8;display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#1d6fe0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#56688a">ИИ-продавец и сквозная аналитика: ни одно обращение не пропадает, каждое доводится до записи.</p>
+          </div>
+        </div>
+
+        <!-- pain 6 -->
+        <div style="background:#0a1f3d;border:1px solid #0a1f3d;border-radius:18px;padding:28px;display:flex;flex-direction:column;color:#fff">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+            <span style="flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.12);color:#ff9a93;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">!</span>
+            <div style="font-size:17px;font-weight:800;color:#fff;line-height:1.32">«Непонятно, что приносит деньги»</div>
+          </div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:10px">
+            <span style="flex:0 0 auto;color:#34e3b0;font-weight:800">→</span>
+            <p style="font-size:14.5px;line-height:1.6;color:#aec6e6">Считаем не клики, а записи, дошедших пациентов и выручку — видно, какой рубль рекламы окупается.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== УСЛУГИ ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:74px 28px 40px">
+    <div style="text-align:center;max-width:760px;margin:0 auto 44px">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">Что мы делаем</div>
+      <h2 style="font-size:38px;font-weight:800;letter-spacing:-.8px;color:#0a1f3d;line-height:1.12">Агентство медицинского маркетинга МедСпринт<br><span style="color:#1d6fe0">предлагает</span></h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+
+      <!-- service 1 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/laptop-phone.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Разработка медицинских сайтов</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 150 000 ₽</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Делаем продающие и удобные сайты клиник. С новым сайтом вы выделяетесь на фоне конкурентов и получаете больше заявок от пациентов.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 2 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/rocket.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">SEO-продвижение сайтов</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 60 000 ₽/мес</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">SEO-продвижение — рекламный канал, с которого вы получаете самые дешёвые заявки на услуги медицинской клиники.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 3 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/tablet.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Контекстная реклама</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 40 000 ₽/мес</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Контекстная реклама медицинской клиники или центра — один из основных каналов привлечения пациентов в 2026 году.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 4 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s;position:relative" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <span style="position:absolute;top:22px;right:22px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:6px;text-transform:uppercase">Новинка</span>
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/rocket.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Быстрое SEO в ТОП-10 Яндекс</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 50 000 ₽</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Стратегия, ориентированная на скорейший рост видимости сайта в поисковой выдаче за счёт влияния на поведенческие факторы.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 5 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s;position:relative" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <span style="position:absolute;top:22px;right:22px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:6px;text-transform:uppercase">Новинка</span>
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/magic-wand.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Нейропродавец для клиники</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 35 000 ₽</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Увеличьте продажи на 50–70% за счёт автоматизации общения с пациентами. ИИ-продавец отвечает 24/7 и разгружает администраторов.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 6 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/text-align-left.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Медицинский копирайтинг</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 25 000 ₽</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Экспертные тексты, которые интересно читать, нравятся поисковикам и привлекают трафик. Достоверность повышает репутацию клиники.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- service 7 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;transition:.2s;position:relative" style-hover="border-color:#cfe0ff;box-shadow:0 16px 38px rgba(10,31,61,.1)">
+        <span style="position:absolute;top:22px;right:22px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:6px;text-transform:uppercase">Новинка</span>
+        <div style="width:60px;height:60px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px"><img src="https://medsprint.ru/vendor/linear-icons/code.svg" alt="" style="width:30px;height:30px" /></div>
+        <h3 style="font-size:19px;font-weight:800;color:#0a1f3d;line-height:1.3;margin-bottom:11px">Готовый сайт на 1С-Битрикс за 30 дней</h3>
+        <div style="font-size:18px;font-weight:800;color:#1d6fe0;margin-bottom:12px">от 120 000 ₽</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#56688a;flex:1;margin-bottom:18px">Готовые медицинские сайты на сборке Аспро (1С-Битрикс) подходят для стоматологий, клиник, лабораторий, косметологии и аптек.</p>
+        <a href="#" style="font-size:14px;font-weight:700;color:#1d6fe0;display:inline-flex;align-items:center;gap:8px" style-hover="gap:12px">Подробнее →</a>
+      </article>
+
+      <!-- CTA card -->
+      <article style="background:linear-gradient(155deg,#1d6fe0,#0a1f3d);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:center;color:#fff">
+        <h3 style="font-size:21px;font-weight:800;line-height:1.25;margin-bottom:12px">Не нашли нужную услугу?</h3>
+        <p style="font-size:14.5px;line-height:1.6;color:#cfe0f5;margin-bottom:22px">Посмотрите полный каталог решений для медицинского маркетинга.</p>
+        <a href="#" style="background:#fff;color:#0a1f3d;border-radius:10px;padding:14px 22px;font-size:15px;font-weight:700;text-align:center" style-hover="background:#eef4ff">Все услуги →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== ОТРАСЛИ / НИШИ ===== -->
+  <section style="background:#fff;border-top:1px solid #e7edf6;border-bottom:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px">
+      <div style="text-align:center;max-width:720px;margin:0 auto 48px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;justify-content:center">
+          <span style="width:24px;height:2px;background:#1d6fe0"></span> Кому подходит <span style="width:24px;height:2px;background:#1d6fe0"></span>
+        </div>
+        <h2 style="font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#0a1f3d;text-wrap:balance">Знаем специфику вашей ниши</h2>
+        <p style="font-size:17px;line-height:1.6;color:#56688a;margin-top:14px">Работаем только с медициной и индустрией здоровья — под каждое направление свои каналы, запросы и подход.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+
+        <!-- niche 0 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14M3 21h18M9 21v-4h6v4M12 9.5v3M10.5 11h3"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Многопрофильные клиники</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Медцентры полного цикла, сети клиник</div>
+          </div>
+        </div>
+
+        <!-- niche 1 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.5 4 8.5 3.5 7 4.2 5 5 4.3 7.3 4.7 9.8c.3 1.7.5 2.4.7 4 .2 1.7.4 4.2 1.6 4.2 1.1 0 1.2-1.8 1.6-3.2.3-1 .6-1.8 1.4-1.8s1.1.8 1.4 1.8c.4 1.4.5 3.2 1.6 3.2 1.2 0 1.4-2.5 1.6-4.2.2-1.6.4-2.3.7-4 .4-2.5-.3-4.8-2.3-5.6-1.5-.7-3.5-.2-5 .3"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Стоматологии</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Имплантация, ортодонтия, клиники под ключ</div>
+          </div>
+        </div>
+
+        <!-- niche 2 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9.2-9C1.4 8.3 2.6 5 5.6 4.4c1.9-.4 3.6.6 4.4 2 .8-1.4 2.5-2.4 4.4-2 3 .6 4.2 3.9 2.8 6.6C19 15.7 12 20 12 20Z"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">ЭКО и репродукция</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Клиники ЭКО, гинекология, ведение беременности</div>
+          </div>
+        </div>
+
+        <!-- niche 7 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 7 17a3.5 3.5 0 0 1-5-5l6.5-6.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M8.5 7.5l3.5 3.5"/><path d="M18 8.5v-3M18 8.5v3M18 8.5h-3M18 8.5h3"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Фармкомпании</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Производители, бренды препаратов, контент-маркетинг</div>
+          </div>
+        </div>
+
+        <!-- niche 3 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.7L19 9.2l-3.6 3.3.9 5L12 14.9 7.7 17.5l.9-5L5 9.2l5.1-1.5L12 3Z"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Косметология и пластическая хирургия</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Эстетическая медицина, ринопластика, салоны</div>
+          </div>
+        </div>
+
+        <!-- niche 4 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M7 9V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V9M12 12.5v4M10 14.5h4"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Аптеки и сети</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Аптечные сети, фарма, e-commerce</div>
+          </div>
+        </div>
+
+        <!-- niche 5 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3M8 14h8"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Лаборатории</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Диагностика, анализы, медцентры</div>
+          </div>
+        </div>
+
+        <!-- niche 6 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1.5-3-5-4-7-4 0-3 2.5-5 4-5.5C10.5 6 12 4 12 4s1.5 2 3 7.5c1.5.5 4 2.5 4 5.5-2 0-5.5 1-7 4Z"/><path d="M12 21v-7"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Восточная медицина</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Тибетская медицина, реабилитация, wellness</div>
+          </div>
+        </div>
+
+        <!-- niche 8 -->
+        <div style="display:flex;align-items:center;gap:18px;background:#f8fafd;border:1px solid #eef2f8;border-radius:18px;padding:24px 26px;transition:.2s" style-hover="border-color:#cfe0ff;background:#fff">
+          <span style="flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5A2.5 2.5 0 0 1 11 7v10a2 2 0 1 1-3.6 1.2A2.5 2.5 0 0 1 5 15a2.5 2.5 0 0 1-.5-4.6A2.5 2.5 0 0 1 6 6a2.5 2.5 0 0 1 2.5-1.5Z"/><path d="M15.5 4.5A2.5 2.5 0 0 0 13 7v10a2 2 0 1 0 3.6 1.2A2.5 2.5 0 0 0 19 15a2.5 2.5 0 0 0 .5-4.6A2.5 2.5 0 0 0 18 6a2.5 2.5 0 0 0-2.5-1.5Z"/></svg>
+          </span>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#0a1f3d;margin-bottom:3px">Психология и психотерапия</div>
+            <div style="font-size:13.5px;color:#7d93b0;line-height:1.4">Психиатрия, психотерапия, онлайн-консультации</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КЕЙСЫ ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:78px 28px 30px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:42px;flex-wrap:wrap">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">
+          <span style="width:24px;height:2px;background:#1d6fe0"></span> Наши работы
+        </div>
+        <h2 style="font-size:40px;font-weight:800;letter-spacing:-.8px;color:#0a1f3d;line-height:1.1">Кейсы с измеримым<br>результатом</h2>
+      </div>
+      <p style="max-width:380px;font-size:16px;line-height:1.6;color:#56688a">Не обещания, а конкретные цифры: рост трафика, заявки и их стоимость для клиник, аптек и салонов.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+
+      <!-- case 1 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/cases/0_1-700x-35c.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#1d6fe0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">SEO</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">SEO-продвижение клиники ЭКО</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Вывели сайт в топ и получили первые лиды ещё до конца тестового периода.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">9% → 60%</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">видимость в поиске</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">2 недели</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">до первых лидов</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- case 2 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/logo-standart-polnocvetnoe-2-700x-a61.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#7a4dff;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">КОПИРАЙТИНГ</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">Блог фармкомпании Renewal</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Экспертный контент превратили в стабильный источник небрендового трафика.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#7a4dff;line-height:1">+550%</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">рост трафика</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#7a4dff;line-height:1">9 мес</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">срок проекта</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- case 3 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/e768fc99-8b9f-4dfe-b0ea-d43e514f05b41%281%29-700x-c4a.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#1d6fe0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">SEO</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">Студия лазерной эпиляции</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Кратный рост видимости сайта в Яндексе всего за один квартал работы.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">×20</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">рост видимости</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">3 мес</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">срок проекта</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- case 4 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/mammalogy-700x-8ea.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#ff7a1a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">КОНТЕКСТ</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">Клиника маммологии</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Настроили контекст так, что заявки пошли по цене ниже стоимости чашки кофе.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#ff7a1a;line-height:1">33 заявки</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">за период</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#ff7a1a;line-height:1">159 ₽</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">цена заявки</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- case 5 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/cases/case_prev_yandex_700-700x-c6b.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#1d6fe0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">SEO</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">Рост посещаемости из Яндекса</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Системная работа над семантикой и контентом дала кратный рост органики.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">+700%</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">посещаемость</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#1d6fe0;line-height:1">органика</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">основной канал</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- case 6 -->
+      <article style="background:#fff;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.13);transform:translateY(-4px)">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+          <img src="https://medsprint.ru/assets/cache/images/6304a978-40e0-4351-ae5f-83ffcb2bee94-12-700x-7ba.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <span style="position:absolute;top:14px;left:14px;background:#7a4dff;color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:6px">КОПИРАЙТИНГ</span>
+        </div>
+        <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:8px">Органический трафик аптеки</h3>
+          <p style="font-size:14px;line-height:1.55;color:#56688a;margin-bottom:18px;flex:1">Медицинский копирайтинг привёл целевой трафик без вложений в рекламу.</p>
+          <div style="display:flex;gap:14px;padding-top:16px;border-top:1px solid #eef2f8">
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#7a4dff;line-height:1">↑ млн посетителей</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">рост трафика</div></div>
+            <div style="flex:1"><div style="font-size:24px;font-weight:800;color:#7a4dff;line-height:1">0 ₽</div><div style="font-size:12.5px;color:#7d93b0;margin-top:4px">на рекламу</div></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <a href="#" style="display:inline-flex;align-items:center;gap:10px;background:#0a1f3d;color:#fff;border-radius:11px;padding:16px 30px;font-size:15px;font-weight:700" style-hover="background:#143b73">Смотреть все кейсы →</a>
+    </div>
+  </section>
+
+  <!-- ===== CTA: БЕСПЛАТНЫЙ АУДИТ ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:24px 28px">
+    <div style="background:linear-gradient(120deg,#1d6fe0 0%,#143b73 70%,#0a1f3d 130%);border-radius:24px;padding:46px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;color:#fff;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-100px;right:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(116,179,255,.25),transparent 70%)"></div>
+      <div style="position:relative">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.5px;margin-bottom:16px">🎁 Бесплатно до конца месяца</div>
+        <h2 style="font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.6px;margin-bottom:12px;text-wrap:balance">Покажем точки роста вашей клиники ещё до договора</h2>
+        <p style="font-size:16px;line-height:1.6;color:#cfe0f5;max-width:480px">Проведём экспресс-аудит сайта и рекламных каналов и пришлём конкретные рекомендации — без обязательств.</p>
+      </div>
+      <form data-feedback style="position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px">
+        <div data-feedback-fields style="display:flex;flex-direction:column;gap:12px">
+          <input name="phone" type="tel" required placeholder="Ваш телефон" style="width:100%;border:none;border-radius:11px;padding:15px 16px;font-family:inherit;font-size:15px;color:#102747;background:#fff" />
+          <button type="submit" style="width:100%;background:#e8443c;color:#fff;border:none;border-radius:11px;padding:16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#cf382f">Получить аудит бесплатно</button>
+          <p style="font-size:11.5px;line-height:1.5;color:#9fb4d4;text-align:center">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+        </div>
+        <div data-feedback-success style="display:none;text-align:center;padding:18px 6px">
+          <div style="font-size:40px;margin-bottom:8px">✅</div>
+          <div style="font-size:19px;font-weight:800;color:#fff;margin-bottom:6px">Заявка принята!</div>
+          <p style="font-size:14px;line-height:1.55;color:#cfe0f5">Подготовим аудит и свяжемся с вами в ближайшее рабочее время.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ОТЗЫВЫ ===== -->
+  <section style="background:#fff;border-top:1px solid #e7edf6;border-bottom:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap">
+        <div style="max-width:640px">
+          <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">
+            <span style="width:24px;height:2px;background:#1d6fe0"></span> Отзывы клиентов
+          </div>
+          <h2 style="font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#0a1f3d;text-wrap:balance">Нам доверяют маркетинг на годы</h2>
+        </div>
+        <p style="max-width:320px;font-size:16px;line-height:1.6;color:#56688a">Средний срок сотрудничества с клиниками и сетями — более 5 лет.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+
+        <!-- review 1 -->
+        <figure style="display:flex;flex-direction:column;background:#f8fafd;border:1px solid #eef2f8;border-radius:20px;padding:30px 28px">
+          <div style="color:#1d6fe0;font-size:52px;line-height:.6;font-weight:800;height:26px">“</div>
+          <blockquote style="font-size:15px;line-height:1.6;color:#28415f;margin:8px 0 24px;flex:1">«С компанией «МедСпринт» мы работаем с 2015 года и сотрудничеством довольны! Когда мы выбирали подрядчика для нашей клиники, в первую очередь, обращали внимание на квалификацию и опыт работы, также учли отзывы наших коллег из других направлений GMS, они уже давно работают с ребятами по общей медицине и хирургии.<br><br>SEO очень сильное, правильно выстроено. Заявка с SEO около 240 рублей. Сейчас 65% запросов из семантического ядра в топ-10. Я доволен результатом.»</blockquote>
+          <figcaption style="display:flex;align-items:center;gap:13px;padding-top:20px;border-top:1px solid #eef2f8">
+            <span style="flex:0 0 auto;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#e8eef6"><img src="assets/reviews/rylin.jpg" alt="Максим Рылин" style="width:100%;height:100%;object-fit:cover;display:block" /></span>
+            <span>
+              <span style="display:block;font-size:15px;font-weight:800;color:#0a1f3d">Максим Рылин</span>
+              <span style="display:block;font-size:13px;color:#7d93b0">Директор по развитию, GMS ЭКО</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- review 2 -->
+        <figure style="display:flex;flex-direction:column;background:#f8fafd;border:1px solid #eef2f8;border-radius:20px;padding:30px 28px">
+          <div style="color:#1d6fe0;font-size:52px;line-height:.6;font-weight:800;height:26px">“</div>
+          <blockquote style="font-size:15px;line-height:1.6;color:#28415f;margin:8px 0 24px;flex:1">«С рекламным агентством «МедСпринт» наша клиника успешно сотрудничает уже 10 лет, лично я — более 4-х лет. За это время мы разработали 3 сайта, провели десятки рекламных кампаний в Google.Ads и Яндекс.Директ и надолго заняли топ поисковой выдачи по интересующим направлениям. А еще мы подружились)<br><br>Ребята из команды «МедСпринт» понимают поставленные задачи с полуслова и предлагают оптимальные альтернативные решения. Отмечу также их проактивность! Помимо прописанных в договоре обязательств мы постоянно получаем рекомендации по улучшению сайтов и бизнеса.»</blockquote>
+          <figcaption style="display:flex;align-items:center;gap:13px;padding-top:20px;border-top:1px solid #eef2f8">
+            <span style="flex:0 0 auto;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#e8eef6"><img src="assets/reviews/golikova.jpg" alt="Наталья Голикова" style="width:100%;height:100%;object-fit:cover;display:block" /></span>
+            <span>
+              <span style="display:block;font-size:15px;font-weight:800;color:#0a1f3d">Наталья Голикова</span>
+              <span style="display:block;font-size:13px;color:#7d93b0">Менеджер по развитию Global Medical System, Clinics and Hospitals</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- review 3 -->
+        <figure style="display:flex;flex-direction:column;background:#f8fafd;border:1px solid #eef2f8;border-radius:20px;padding:30px 28px">
+          <div style="color:#1d6fe0;font-size:52px;line-height:.6;font-weight:800;height:26px">“</div>
+          <blockquote style="font-size:15px;line-height:1.6;color:#28415f;margin:8px 0 24px;flex:1">«С ребятами из агентства МедСпринт мы сотрудничаем уже более 12 лет. Изначально у нас была задача с нуля разработать сайт нашего салона красоты и затем продвигать его в поисковых системах. Я выбирала подрядчика по совету знакомых, принимала во внимание стоимость услуг и рекомендации.<br><br>Сайт сделали быстро, результатом я осталась довольна. Наполняли сайт контентом вместе, я писала тексты, получая рекомендации относительно SEO-требований. Вскоре мы уже занимали все первые позиции в поиске по важным для нас запросам.»</blockquote>
+          <figcaption style="display:flex;align-items:center;gap:13px;padding-top:20px;border-top:1px solid #eef2f8">
+            <span style="flex:0 0 auto;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #eef2f8"><img src="assets/reviews/bianca.jpg" alt="Bianca Lux" style="width:100%;height:100%;object-fit:contain;display:block" /></span>
+            <span>
+              <span style="display:block;font-size:15px;font-weight:800;color:#0a1f3d">Людмила Николаева</span>
+              <span style="display:block;font-size:13px;color:#7d93b0">Директор сети салонов красоты «БЬЯНКА ЛЮКС»</span>
+            </span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ВИДЕО — АРТЕМ ГАСПАРЯН ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:30px 28px 10px">
+    <div style="background:linear-gradient(155deg,#0c2a52,#0a1f3d);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:0;color:#fff">
+
+      <!-- video thumbnail -->
+      <div style="position:relative;min-height:380px;overflow:hidden">
+        <img src="assets/director.jpg" alt="Видеообращение руководителя" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" />
+        <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,31,61,.35),rgba(10,31,61,0) 45%),linear-gradient(0deg,rgba(10,31,61,.75),rgba(10,31,61,0) 55%)"></div>
+
+        <!-- play button -->
+        <button aria-label="Смотреть видео" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <span style="position:absolute;width:88px;height:88px;border-radius:50%;background:#fff;animation:pulsering 2.2s ease-out infinite"></span>
+          <span style="position:relative;width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.3)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#0a1f3d"><path d="M7 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 7 5.5Z"/></svg>
+          </span>
+        </button>
+
+        <!-- duration badge -->
+        <span style="position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:7px;backdrop-filter:blur(4px)">2:14</span>
+
+        <!-- bottom caption -->
+        <div style="position:absolute;left:24px;bottom:18px;right:80px">
+          <div style="font-size:17px;font-weight:800;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.4)">Как мы растим выручку медицинских клиник</div>
+        </div>
+      </div>
+
+      <!-- text side -->
+      <div style="padding:48px 44px;display:flex;flex-direction:column;justify-content:center">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#34e3b0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+          <span style="width:24px;height:2px;background:#34e3b0"></span> Видеообращение
+        </div>
+        <h2 style="font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.6px;margin-bottom:16px;text-wrap:balance">За 2 минуты расскажу, как агентство приводит пациентов</h2>
+        <p style="font-size:15.5px;line-height:1.6;color:#aec6e6;margin-bottom:26px">Без воды и обещаний — на примере реальных клиник, аптек и салонов. Покажу, с чего начать рост уже в этом месяце.</p>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+          <img src="assets/director.jpg" alt="" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2)" />
+          <div>
+            <div style="font-size:16px;font-weight:800">Артем Гаспарян</div>
+            <div style="font-size:13.5px;color:#9fb4d4">Генеральный директор МедСпринт</div>
+          </div>
+        </div>
+        <a href="#" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#34e3b0;color:#06281f;border-radius:11px;padding:15px 26px;font-size:15px;font-weight:800" style-hover="background:#4ff0c0">▶ Смотреть видео</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПУТЬ ПАЦИЕНТА ===== -->
+  <section style="background:#fff;border-top:1px solid #e7edf6">
+    <div style="max-width:1100px;margin:0 auto;padding:84px 28px 92px">
+      <div style="text-align:center;max-width:760px;margin:0 auto 56px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">
+          <span style="width:24px;height:2px;background:#1d6fe0"></span> Путь пациента
+        </div>
+        <h2 style="font-size:40px;font-weight:800;letter-spacing:-.8px;color:#0a1f3d;line-height:1.12">Выстраиваем поток пациентов — от первого касания до повторного визита</h2>
+        <p style="font-size:16px;line-height:1.6;color:#56688a;margin-top:14px">Подключаемся на каждом шаге принятия решения и не теряем пациента там, где его упускают другие.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+
+        <!-- stage 1 -->
+        <div style="display:flex;gap:26px">
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center">
+            <div style="width:48px;height:48px;border-radius:50%;background:#1d6fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">1</div>
+            <div style="flex:1;width:2px;background:#e3eaf5;margin:6px 0"></div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;padding-bottom:34px">
+            <div>
+              <h3 style="font-size:21px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Холодная аудитория</h3>
+              <p style="font-size:14.5px;line-height:1.6;color:#7d93b0">Здоров и пока не ищет врача, но по профилю — ваш потенциальный пациент.</p>
+            </div>
+            <div style="background:#f4f7fb;border:1px solid #e7edf6;border-radius:16px;padding:22px 24px">
+              <div style="font-size:16px;font-weight:800;color:#1d6fe0;margin-bottom:8px">Делаем клинику узнаваемой</div>
+              <p style="font-size:14.5px;line-height:1.6;color:#56688a">Медийная реклама и полезный контент: когда потребность появится, вспомнят именно вашу клинику.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- stage 2 -->
+        <div style="display:flex;gap:26px">
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center">
+            <div style="width:48px;height:48px;border-radius:50%;background:#1d6fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">2</div>
+            <div style="flex:1;width:2px;background:#e3eaf5;margin:6px 0"></div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;padding-bottom:34px">
+            <div>
+              <h3 style="font-size:21px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Появился повод обратиться</h3>
+              <p style="font-size:14.5px;line-height:1.6;color:#7d93b0">Заметил симптом или задумался о профилактике — и начинает искать решение.</p>
+            </div>
+            <div style="background:#f4f7fb;border:1px solid #e7edf6;border-radius:16px;padding:22px 24px">
+              <div style="font-size:16px;font-weight:800;color:#1d6fe0;margin-bottom:8px">Перехватываем спрос в поиске</div>
+              <p style="font-size:14.5px;line-height:1.6;color:#56688a">SEO и экспертные материалы выводят вас в выдачу раньше и дешевле, чем платный трафик конкурентов.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- stage 3 -->
+        <div style="display:flex;gap:26px">
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center">
+            <div style="width:48px;height:48px;border-radius:50%;background:#1d6fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">3</div>
+            <div style="flex:1;width:2px;background:#e3eaf5;margin:6px 0"></div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;padding-bottom:34px">
+            <div>
+              <h3 style="font-size:21px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Сравнивает варианты</h3>
+              <p style="font-size:14.5px;line-height:1.6;color:#7d93b0">Взвешивает врачей, цены и доверие — выбирает, кому отдать своё здоровье.</p>
+            </div>
+            <div style="background:#f4f7fb;border:1px solid #e7edf6;border-radius:16px;padding:22px 24px">
+              <div style="font-size:16px;font-weight:800;color:#1d6fe0;margin-bottom:8px">Склоняем выбор к вам</div>
+              <p style="font-size:14.5px;line-height:1.6;color:#56688a">Контекст по горячим запросам, работа с репутацией и присутствие в рекомендациях ИИ через GEO.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- stage 4 -->
+        <div style="display:flex;gap:26px">
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center">
+            <div style="width:48px;height:48px;border-radius:50%;background:#1d6fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">4</div>
+            <div style="flex:1;width:2px;background:#e3eaf5;margin:6px 0"></div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;padding-bottom:34px">
+            <div>
+              <h3 style="font-size:21px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Готов записаться</h3>
+              <p style="font-size:14.5px;line-height:1.6;color:#7d93b0">Принял решение и хочет оставить заявку — здесь критично его не упустить.</p>
+            </div>
+            <div style="background:#f4f7fb;border:1px solid #e7edf6;border-radius:16px;padding:22px 24px">
+              <div style="font-size:16px;font-weight:800;color:#1d6fe0;margin-bottom:8px">Доводим до записи без потерь</div>
+              <p style="font-size:14.5px;line-height:1.6;color:#56688a">Конверсионный сайт и ИИ-продавец отвечают мгновенно и записывают пациента в любое время суток.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- stage 5 -->
+        <div style="display:flex;gap:26px">
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center">
+            <div style="width:48px;height:48px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">5</div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:28px">
+            <div>
+              <h3 style="font-size:21px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Возвращается снова</h3>
+              <p style="font-size:14.5px;line-height:1.6;color:#7d93b0">Прошёл приём и решает, останется ли с вами и порекомендует ли знакомым.</p>
+            </div>
+            <div style="background:#eafaf3;border:1px solid #c8efdd;border-radius:16px;padding:22px 24px">
+              <div style="font-size:16px;font-weight:800;color:#16a34a;margin-bottom:8px">Удерживаем и продаём повторно</div>
+              <p style="font-size:14.5px;line-height:1.6;color:#56688a">Повторные приёмы, программы лояльности и допуслуги превращают разового пациента в постоянного.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЭТАПЫ РАБОТЫ ===== -->
+  <section style="background:#0a1f3d;color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-120px;left:-90px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(45,142,224,.18),transparent 70%)"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px;position:relative">
+      <div style="max-width:680px;margin-bottom:52px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#74b3ff;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">
+          <span style="width:24px;height:2px;background:#74b3ff"></span> Как мы стартуем
+        </div>
+        <h2 style="font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-1px;text-wrap:balance">Прозрачный процесс с первого дня</h2>
+        <p style="font-size:17px;line-height:1.6;color:#aec6e6;margin-top:14px">Понятные этапы и отчётность: вы всегда знаете, что делается, зачем и какой результат это приносит.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+
+        <!-- step 1 -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px 26px;position:relative">
+          <div style="font-size:15px;font-weight:800;color:#0a1f3d;background:#74b3ff;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">01</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Аудит</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#aec6e6">Анализируем сайт, рекламу и конкурентов. Находим точки роста и считаем потенциал в заявках.</p>
+        </div>
+
+        <!-- step 2 -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px 26px;position:relative">
+          <div style="font-size:15px;font-weight:800;color:#0a1f3d;background:#74b3ff;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">02</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Стратегия</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#aec6e6">Составляем медиаплан и KPI: каналы, бюджеты, прогноз стоимости заявки и записи на приём.</p>
+        </div>
+
+        <!-- step 3 -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px 26px;position:relative">
+          <div style="font-size:15px;font-weight:800;color:#0a1f3d;background:#74b3ff;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">03</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Запуск</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#aec6e6">Делаем сайт, настраиваем SEO и рекламу, подключаем аналитику и ИИ-продавца для приёма заявок.</p>
+        </div>
+
+        <!-- step 4 -->
+        <div style="background:rgba(52,227,176,.08);border:1px solid rgba(52,227,176,.3);border-radius:18px;padding:30px 26px;position:relative">
+          <div style="font-size:15px;font-weight:800;color:#06281f;background:#34e3b0;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">04</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Отчётность</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#cdeee2">Каждый месяц показываем результат в цифрах: заявки, записи, выручка — и масштабируем то, что работает.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЛИД-МАГНИТ: ЧЕК-ЛИСТ ===== -->
+  <section style="background:#f4f7fb;border-top:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:78px 28px">
+      <div style="background:#fff;border:1px solid #e7edf6;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 24px 60px rgba(10,31,61,.08)">
+
+        <!-- content + form -->
+        <div style="padding:48px 46px">
+          <div style="display:inline-flex;align-items:center;gap:8px;background:#eef4ff;color:#1d6fe0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.5px;margin-bottom:18px">📄 Бесплатный лид-магнит</div>
+          <h2 style="font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.7px;color:#0a1f3d;margin-bottom:14px">Чек-лист маркетинга клиники: 50 пунктов</h2>
+          <p style="font-size:16px;line-height:1.6;color:#56688a;margin-bottom:22px">50 ключевых индикаторов порядка в каждом инструменте. Проверьте себя и подрядчика — и увидите, где клиника теряет пациентов и деньги.</p>
+          <div style="display:flex;gap:22px;margin-bottom:26px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0a1f3d"><span style="color:#16a34a;font-weight:800">✓</span> Онлайн</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0a1f3d"><span style="color:#16a34a;font-weight:800">✓</span> Бесплатно</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0a1f3d"><span style="color:#16a34a;font-weight:800">✓</span> Сразу на e-mail</div>
+          </div>
+          <form data-feedback>
+            <div data-feedback-fields style="display:flex;gap:12px;flex-wrap:wrap">
+              <input name="email" type="email" required placeholder="Ваш e-mail" style="flex:1;min-width:220px;border:1.5px solid #e3eaf5;border-radius:11px;padding:15px 16px;font-family:inherit;font-size:15px;color:#102747;background:#f8fafd" style-focus="border-color:#1d6fe0;background:#fff;outline:none" />
+              <button type="submit" style="background:#1d6fe0;color:#fff;border:none;border-radius:11px;padding:15px 26px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap" style-hover="background:#155bc0">Получить чек-лист</button>
+            </div>
+            <div data-feedback-success style="display:none;padding:14px 0">
+              <div style="font-size:18px;font-weight:800;color:#16a34a">✓ Готово! Чек-лист отправлен на вашу почту.</div>
+            </div>
+          </form>
+        </div>
+
+        <!-- document mock -->
+        <div style="position:relative;background:linear-gradient(150deg,#0c2a52,#1d6fe0);display:flex;align-items:center;justify-content:center;padding:44px;overflow:hidden">
+          <div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 80% -5%,rgba(255,255,255,.06) 0deg 5deg,transparent 5deg 11deg)"></div>
+          <div style="position:relative;width:230px;background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 30px 60px rgba(6,20,45,.4);transform:rotate(-4deg)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <div style="font-size:13px;font-weight:800;color:#0a1f3d">Чек-лист клиники</div>
+              <span style="background:#e8443c;color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:5px">PDF</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div style="display:flex;align-items:center;gap:9px"><span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">✓</span><span style="flex:1;height:7px;border-radius:4px;background:#e8eef6"></span></div>
+              <div style="display:flex;align-items:center;gap:9px"><span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">✓</span><span style="flex:1;height:7px;border-radius:4px;background:#e8eef6"></span></div>
+              <div style="display:flex;align-items:center;gap:9px"><span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">✓</span><span style="flex:1;height:7px;border-radius:4px;background:#e8eef6"></span></div>
+              <div style="display:flex;align-items:center;gap:9px"><span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;border:2px solid #cdd9e8"></span><span style="flex:1;height:7px;border-radius:4px;background:#eef2f8"></span></div>
+              <div style="display:flex;align-items:center;gap:9px"><span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;border:2px solid #cdd9e8"></span><span style="flex:1;height:7px;border-radius:4px;background:#eef2f8"></span></div>
+            </div>
+            <div style="margin-top:18px;font-size:30px;font-weight:900;color:#1d6fe0;letter-spacing:-1px">50<span style="font-size:14px;color:#7d93b0;font-weight:700"> пунктов</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОЧЕМУ МЫ ===== -->
+  <section style="background:#0a1f3d;color:#fff;position:relative;overflow:hidden;margin-top:30px">
+    <div style="position:absolute;top:-140px;right:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(52,227,176,.12),transparent 70%)"></div>
+    <div style="position:absolute;bottom:-160px;left:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(45,127,255,.16),transparent 70%)"></div>
+
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px;position:relative">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:50px">
+        <div style="max-width:620px">
+          <div style="display:inline-flex;align-items:center;gap:8px;color:#34e3b0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+            <span style="width:24px;height:2px;background:#34e3b0"></span> Наши преимущества
+          </div>
+          <h2 style="font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-1px;text-wrap:balance">Почему стоит работать <span style="color:#34e3b0">именно с нами</span></h2>
+        </div>
+        <p style="max-width:360px;font-size:16px;line-height:1.6;color:#9fb4d4">Берём на себя весь маркетинг клиники и отвечаем за результат. Поэтому клиенты остаются с нами на годы.</p>
+      </div>
+
+      <!-- advantage grid -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:64px">
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">01</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Опыт и специализация</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Сфокусированно работаем над продвижением медицинских клиник больше 10 лет.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">02</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">За нами не нужно проверять</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Контролируем качество услуг по методологиям «6 сигм» и TQM.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">03</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Полная прозрачность</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Используем трекинг-системы задач — вы всегда в курсе, над чем мы работаем.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">04</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Проактивность</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Не просто выполняем задачи заказчика, а даём предложения по улучшению.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">05</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Гибкий подход</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Работаем по Agile: приветствуем пожелания и корректируем задачу на любом этапе.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px;transition:.2s" style-hover="border-color:rgba(52,227,176,.5);background:rgba(52,227,176,.06)">
+          <div style="font-size:46px;font-weight:800;color:#34e3b0;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums">06</div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">Остаются с нами на годы</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#9fb4d4">Долгосрочные партнёрские отношения — большинство клиентов работают с нами годами.</p>
+        </div>
+
+      </div>
+
+      <!-- stats strip -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden">
+        <div style="padding:34px 28px;border-right:1px solid rgba(255,255,255,.1)">
+          <div style="font-size:44px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px">60<span style="color:#34e3b0">+</span></div>
+          <div style="font-size:14.5px;color:#9fb4d4;margin-top:8px">постоянных клиентов</div>
+        </div>
+        <div style="padding:34px 28px;border-right:1px solid rgba(255,255,255,.1)">
+          <div style="font-size:44px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px">5 <span style="font-size:24px;font-weight:700">лет</span></div>
+          <div style="font-size:14.5px;color:#9fb4d4;margin-top:8px">средний срок сотрудничества</div>
+        </div>
+        <div style="padding:34px 28px;border-right:1px solid rgba(255,255,255,.1)">
+          <div style="font-size:44px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px">120<span style="color:#34e3b0">+</span></div>
+          <div style="font-size:14.5px;color:#9fb4d4;margin-top:8px">реализованных проектов</div>
+        </div>
+        <div style="padding:34px 28px">
+          <div style="font-size:44px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px">300<span style="color:#34e3b0">+</span></div>
+          <div style="font-size:14.5px;color:#9fb4d4;margin-top:8px">рекламных кампаний</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КОМАНДА ===== -->
+  <section style="background:#fff;border-top:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:46px">
+        <div style="max-width:640px">
+          <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">
+            <span style="width:24px;height:2px;background:#1d6fe0"></span> Наша команда
+          </div>
+          <h2 style="font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#0a1f3d">За результатом стоят <span style="color:#1d6fe0">живые люди</span></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px">
+          <p style="max-width:380px;font-size:16px;line-height:1.6;color:#56688a;text-align:right">Более 20 специалистов в офисе и удалённо по всему миру. Под каждый проект собираем команду из профильных экспертов.</p>
+        </div>
+      </div>
+
+      <div style="position:relative">
+        <button data-team-nav="prev" aria-label="Назад" style="position:absolute;left:-8px;top:46%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #e3eaf5;background:#fff;color:#0a1f3d;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(10,31,61,.16)" style-hover="background:#0a1f3d;color:#fff;border-color:#0a1f3d">‹</button>
+        <button data-team-nav="next" aria-label="Вперёд" style="position:absolute;right:-8px;top:46%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #e3eaf5;background:#fff;color:#0a1f3d;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(10,31,61,.16)" style-hover="background:#0a1f3d;color:#fff;border-color:#0a1f3d">›</button>
+        <div id="team-track" data-drag-scroll style="display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;scrollbar-width:none;cursor:grab">
+
+        <!-- member 1 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/artem.jpg" alt="Артем Гаспарян" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Артем Гаспарян</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Генеральный директор</div>
+          </div>
+        </article>
+
+        <!-- member 2 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/patushinskiy.jpg" alt="Александр Патушинский" style="width:100%;height:100%;object-fit:cover;object-position:82% 20%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Александр Патушинский</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Коммерческий директор</div>
+          </div>
+        </article>
+
+        <!-- member 3 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/shkrobova.png" alt="Ольга Остина" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Ольга Остина</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Руководитель отдела контента</div>
+          </div>
+        </article>
+
+        <!-- member 4 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/ovchinnikova.jpg" alt="Ольга Гаспарян" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Ольга Гаспарян</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Операционный директор</div>
+          </div>
+        </article>
+
+        <!-- member 5 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/oblachkova.jpg" alt="Лия Облачкова" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Лия Облачкова</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Интернет-маркетолог</div>
+          </div>
+        </article>
+
+        <!-- member 6 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/kotenkov.jpg" alt="Дмитрий Котенков" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Дмитрий Котенков</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Менеджер проектов</div>
+          </div>
+        </article>
+
+        <!-- member 7 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/porubova.webp" alt="Полина Порубова" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Полина Порубова</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">SEO-специалист</div>
+          </div>
+        </article>
+
+        <!-- member 8 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/sverdlova.jpg" alt="Мария Свердлова" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Мария Свердлова</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Специалист по контекстной рекламе</div>
+          </div>
+        </article>
+
+        <!-- member 9 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/gasparyan-olga.png" alt="Анна Овчинникова" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Анна Овчинникова</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Шеф-редактор</div>
+          </div>
+        </article>
+
+        <!-- member 10 -->
+        <article style="flex:0 0 calc((100% - 72px)/4);min-width:230px;scroll-snap-align:start;border:1px solid #eef2f8;border-radius:18px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 40px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:#dfe6f2"><img src="assets/team/ostina-leather.jpg" alt="Ольга Шкробова" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block" /></div>
+          <div style="padding:18px 20px 22px">
+            <h3 style="font-size:18px;font-weight:800;color:#0a1f3d;margin-bottom:4px">Ольга Шкробова</h3>
+            <div style="font-size:14px;color:#1d6fe0;font-weight:600">Менеджер по продажам</div>
+          </div>
+        </article>
+
+            </div>
+    </div>
+  </section>
+
+  <!-- ===== ВИДЕО — АЛЕКСАНДР ПАТУШИНСКИЙ ===== -->
+  <section style="max-width:1280px;margin:0 auto;padding:30px 28px 10px">
+    <div style="background:linear-gradient(155deg,#0c2a52,#0a1f3d);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;gap:0;color:#fff">
+
+      <!-- text side (слева) -->
+      <div style="padding:48px 44px;display:flex;flex-direction:column;justify-content:center;order:1">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#34e3b0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+          <span style="width:24px;height:2px;background:#34e3b0"></span> Видеообращение
+        </div>
+        <h2 style="font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.6px;margin-bottom:16px;text-wrap:balance">Сколько на самом деле стоит пациент и когда окупается реклама</h2>
+        <p style="font-size:15.5px;line-height:1.6;color:#aec6e6;margin-bottom:26px">Разбираю экономику маркетинга клиники на цифрах: стоимость заявки, записи и дошедшего пациента, окупаемость каналов и где обычно утекает бюджет.</p>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+          <img src="assets/team/patushinskiy.jpg" alt="" style="width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:82% 20%;border:2px solid rgba(255,255,255,.2)" />
+          <div>
+            <div style="font-size:16px;font-weight:800">Александр Патушинский</div>
+            <div style="font-size:13.5px;color:#9fb4d4">Коммерческий директор МедСпринт</div>
+          </div>
+        </div>
+        <a href="#" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#34e3b0;color:#06281f;border-radius:11px;padding:15px 26px;font-size:15px;font-weight:800" style-hover="background:#4ff0c0">▶ Смотреть видео</a>
+      </div>
+
+      <!-- video thumbnail (справа) -->
+      <div style="position:relative;min-height:380px;overflow:hidden;order:2">
+        <img src="assets/team/patushinskiy.jpg" alt="Видеообращение Александра Патушинского" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 15%;display:block" />
+        <div style="position:absolute;inset:0;background:linear-gradient(240deg,rgba(10,31,61,.35),rgba(10,31,61,0) 45%),linear-gradient(0deg,rgba(10,31,61,.75),rgba(10,31,61,0) 55%)"></div>
+
+        <button aria-label="Смотреть видео" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <span style="position:absolute;width:88px;height:88px;border-radius:50%;background:#fff;animation:pulsering 2.2s ease-out infinite"></span>
+          <span style="position:relative;width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.3)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#0a1f3d"><path d="M7 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 7 5.5Z"/></svg>
+          </span>
+        </button>
+
+        <span style="position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:7px;backdrop-filter:blur(4px)">3:08</span>
+
+        <div style="position:absolute;left:24px;bottom:18px;right:80px">
+          <div style="font-size:17px;font-weight:800;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.4)">Экономика маркетинга клиники без воды</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== СЕРТИФИКАТЫ ===== -->
+  <section style="background:#f4f7fb;border-top:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:80px 28px 92px">
+      <div style="text-align:center;max-width:720px;margin:0 auto 46px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">
+          <span style="width:24px;height:2px;background:#1d6fe0"></span> Подтверждённая экспертиза
+        </div>
+        <h2 style="font-size:40px;font-weight:800;letter-spacing:-.8px;color:#0a1f3d;line-height:1.12">Сертификаты специалистов</h2>
+        <p style="font-size:16px;line-height:1.6;color:#56688a;margin-top:14px">Наши специалисты официально сертифицированы Яндексом по работе с Метрикой и аналитикой.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+
+        <figure style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:14px;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.14);transform:translateY(-4px)">
+          <div style="border-radius:12px;overflow:hidden;background:#4b15c9"><img src="assets/certs/porubova.png" alt="Сертификат Яндекс Метрика — Полина Порубова" style="width:100%;display:block" /></div>
+          <figcaption style="padding:16px 8px 8px;text-align:center">
+            <div style="font-size:16px;font-weight:800;color:#0a1f3d">Полина Порубова</div>
+            <div style="font-size:13px;color:#7d93b0;margin-top:3px">Яндекс Метрика · № 304185 · до 10.02.27</div>
+          </figcaption>
+        </figure>
+
+        <figure style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:14px;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.14);transform:translateY(-4px)">
+          <div style="border-radius:12px;overflow:hidden;background:#4b15c9"><img src="assets/certs/savina.png" alt="Сертификат Яндекс Метрика — Лия Савина" style="width:100%;display:block" /></div>
+          <figcaption style="padding:16px 8px 8px;text-align:center">
+            <div style="font-size:16px;font-weight:800;color:#0a1f3d">Лия Савина</div>
+            <div style="font-size:13px;color:#7d93b0;margin-top:3px">Яндекс Метрика · № 304186 · до 10.02.27</div>
+          </figcaption>
+        </figure>
+
+        <figure style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:14px;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.14);transform:translateY(-4px)">
+          <div style="border-radius:12px;overflow:hidden;background:#4b15c9"><img src="assets/certs/sverdlova.png" alt="Сертификат Яндекс Метрика — Мария Свердлова" style="width:100%;display:block" /></div>
+          <figcaption style="padding:16px 8px 8px;text-align:center">
+            <div style="font-size:16px;font-weight:800;color:#0a1f3d">Мария Свердлова</div>
+            <div style="font-size:13px;color:#7d93b0;margin-top:3px">Яндекс Метрика · № 304189 · до 10.02.27</div>
+          </figcaption>
+        </figure>
+
+        <figure style="background:#fff;border:1px solid #eef2f8;border-radius:18px;padding:14px;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.14);transform:translateY(-4px)">
+          <div style="border-radius:12px;overflow:hidden;background:#4b15c9"><img src="assets/certs/shachnev.png" alt="Сертификат Яндекс Метрика — Андрей Шачнев" style="width:100%;display:block" /></div>
+          <figcaption style="padding:16px 8px 8px;text-align:center">
+            <div style="font-size:16px;font-weight:800;color:#0a1f3d">Андрей Шачнев</div>
+            <div style="font-size:13px;color:#7d93b0;margin-top:3px">Яндекс Метрика · № 304152 · до 09.02.27</div>
+          </figcaption>
+        </figure>
+
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="background:#fff;border-top:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 92px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start">
+
+      <div style="position:sticky;top:110px">
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">
+          <span style="width:24px;height:2px;background:#1d6fe0"></span> Вопросы и ответы
+        </div>
+        <h2 style="font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.8px;color:#0a1f3d;margin-bottom:18px">Коротко о главном</h2>
+        <p style="font-size:16px;line-height:1.6;color:#56688a;margin-bottom:26px">Не нашли ответ на свой вопрос? Напишите нам — проконсультируем и составим персональное предложение.</p>
+        <a href="#" style="display:inline-flex;align-items:center;gap:10px;background:#1d6fe0;color:#fff;border-radius:11px;padding:15px 26px;font-size:15px;font-weight:700" style-hover="background:#155bc0">Задать вопрос →</a>
+      </div>
+
+      <div>
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            С какими медицинскими направлениями вы работаете?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Стоматологии, клиники различного профиля, репродукция и ЭКО, косметология и эстетика, лаборатории, аптеки и аптечные сети, салоны красоты. За 12+ лет мы работали практически со всеми сегментами медицины и индустрии красоты.</div>
+        </details>
+
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            Сколько стоит продвижение клиники?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Стоимость зависит от задач, региона и конкуренции в нише. Мы не работаем по шаблонным прайсам — сначала проводим аудит, оцениваем потенциал и предлагаем смету под ваш бюджет и цели. Базовые продукты (например, ИИ-продавец) стартуют от 35 000 ₽.</div>
+        </details>
+
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            Как быстро будут первые результаты?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Контекстная реклама даёт заявки уже в первые дни после запуска. По «Быстрому SEO» мы показываем рост позиций за 7 дней — ещё до договора. Классическое SEO выходит на стабильный результат за 3–6 месяцев в зависимости от ниши.</div>
+        </details>
+
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            Вы работаете официально, по договору?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Да. Все работы ведём по договору с прозрачной отчётностью. Вы видите задачи в трекинг-системе и понимаете, за что платите. Качество контролируем по методологиям «6 сигм» и TQM.</div>
+        </details>
+
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            Можно заказать только одну услугу?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Конечно. Можно начать с одного канала — например, только сайт, только SEO или только рекламу. По мере роста подключим остальные инструменты, если это будет выгодно для бизнеса.</div>
+        </details>
+
+        <details style="border-bottom:1px solid #e7edf6">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:18px;font-weight:700;color:#0a1f3d">
+            Чем вы отличаетесь от обычных digital-агентств?
+            <span class="faq-plus" style="flex:0 0 auto;font-size:28px;font-weight:400;color:#1d6fe0;line-height:1">＋</span>
+          </summary>
+          <div style="padding:0 4px 24px;font-size:15.5px;line-height:1.7;color:#56688a;max-width:680px">Мы специализируемся только на медицине и индустрии красоты. Понимаем специфику ниши, требования к медицинскому контенту и закону о рекламе. Это даёт результат быстрее, чем у универсальных агентств.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== БЛОГ ===== -->
+  <section style="background:#f4f7fb;border-top:1px solid #e7edf6">
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:42px;flex-wrap:wrap">
+        <div style="max-width:640px">
+          <div style="display:inline-flex;align-items:center;gap:8px;color:#1d6fe0;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">
+            <span style="width:24px;height:2px;background:#1d6fe0"></span> Наш блог
+          </div>
+          <h2 style="font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:#0a1f3d">Новые публикации</h2>
+        </div>
+        <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #d9e2f0;color:#0a1f3d;border-radius:11px;padding:14px 24px;font-size:15px;font-weight:700" style-hover="border-color:#1d6fe0;color:#1d6fe0">Все записи →</a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+
+        <!-- post 1 -->
+        <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #eef2f8;border-radius:20px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+            <img src="https://medsprint.ru/assets/images/blog/kalendar-akcij-dlya-aptechnoj-seti/kalendar-akcij-dlya-aptechnoj-seti.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+          <div style="padding:24px 24px 26px;display:flex;flex-direction:column;flex:1">
+            <span style="font-size:12.5px;font-weight:700;color:#1d6fe0;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">01 июн 2026</span>
+            <h3 style="font-size:19px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:10px">Календарь акций для аптечной сети</h3>
+            <p style="font-size:14px;line-height:1.55;color:#56688a;flex:1">Системный подход: как строить годовой промо-календарь, считать экономику акции до запуска и не терять маржу на незаметных ошибках.</p>
+            <span style="margin-top:18px;font-size:14px;font-weight:700;color:#1d6fe0">Читать →</span>
+          </div>
+        </a>
+
+        <!-- post 2 -->
+        <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #eef2f8;border-radius:20px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+            <img src="https://medsprint.ru/assets/images/blog/medicinskij-blog-farmkompanii-kak-seo-instrument/medicinskij-blog-farmkompanii-kak-seo-instrument.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+          <div style="padding:24px 24px 26px;display:flex;flex-direction:column;flex:1">
+            <span style="font-size:12.5px;font-weight:700;color:#1d6fe0;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">30 апр 2026</span>
+            <h3 style="font-size:19px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:10px">Медицинский блог фармкомпании как SEO-инструмент</h3>
+            <p style="font-size:14px;line-height:1.55;color:#56688a;flex:1">Почему одни фармацевтические блоги приводят небрендовый трафик, а другие остаются формальной лентой публикаций.</p>
+            <span style="margin-top:18px;font-size:14px;font-weight:700;color:#1d6fe0">Читать →</span>
+          </div>
+        </a>
+
+        <!-- post 3 -->
+        <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #eef2f8;border-radius:20px;overflow:hidden;transition:.2s" style-hover="box-shadow:0 18px 44px rgba(10,31,61,.12);transform:translateY(-4px)">
+          <div style="aspect-ratio:16/10;overflow:hidden;background:#dfe6f2">
+            <img src="https://medsprint.ru/assets/images/blog/prodvizhenie-stomatologii-v-2026/prodvizhenie-stomatologii-v-2026.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+          <div style="padding:24px 24px 26px;display:flex;flex-direction:column;flex:1">
+            <span style="font-size:12.5px;font-weight:700;color:#1d6fe0;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">17 апр 2026</span>
+            <h3 style="font-size:19px;font-weight:800;line-height:1.3;color:#0a1f3d;margin-bottom:10px">Продвижение стоматологии в 2026 году: руководство для владельца клиники</h3>
+            <p style="font-size:14px;line-height:1.55;color:#56688a;flex:1">Рынок стоматологии — один из самых конкурентных в медицине. Разбираем, как клинике выделиться и привлекать пациентов.</p>
+            <span style="margin-top:18px;font-size:14px;font-weight:700;color:#1d6fe0">Читать →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОДПИСКА НА TELEGRAM ===== -->
+  <section style="background:#f4f7fb">
+    <div style="max-width:1280px;margin:0 auto;padding:10px 28px 60px">
+    <div style="background:linear-gradient(120deg,#229ed9 0%,#2aabee 55%,#3db4f2 100%);border-radius:24px;padding:44px 48px;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;color:#fff;position:relative;overflow:hidden">
+      <!-- decorative paper planes -->
+      <svg style="position:absolute;right:-10px;top:-30px;opacity:.14;transform:rotate(-12deg)" width="220" height="220" viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.5 18.9 19.3c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.97 13.4l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5L20.63 3.1c.84-.31 1.57.2 1.31 1.4Z"/></svg>
+
+      <!-- icon -->
+      <div style="position:relative;flex:0 0 auto;width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.5 18.9 19.3c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.97 13.4l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5L20.63 3.1c.84-.31 1.57.2 1.31 1.4Z"/></svg>
+      </div>
+
+      <!-- text -->
+      <div style="position:relative">
+        <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:12px">Telegram-канал · @medsprint</div>
+        <h2 style="font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.6px;margin-bottom:8px;text-wrap:balance">Маркетинг клиник без воды — в вашем Telegram</h2>
+        <p style="font-size:15.5px;line-height:1.55;color:#eaf7ff;max-width:520px">Разборы кейсов, чек-листы, изменения в законах о рекламе медуслуг и рабочие приёмы привлечения пациентов. 2–3 поста в неделю, без спама.</p>
+      </div>
+
+      <!-- cta -->
+      <a href="https://t.me/medsprint" target="_blank" rel="noopener" style="position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:11px;background:#fff;color:#0a1f3d;border-radius:13px;padding:18px 30px;font-size:16px;font-weight:800;white-space:nowrap;box-shadow:0 14px 32px rgba(6,40,70,.28)" style-hover="background:#f0f8ff">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#229ed9"><path d="M21.94 4.5 18.9 19.3c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.97 13.4l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5L20.63 3.1c.84-.31 1.57.2 1.31 1.4Z"/></svg>
+        Подписаться
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== ФОРМА ОБРАТНОЙ СВЯЗИ ===== -->
+  <section style="background:linear-gradient(155deg,#0c2a52 0%,#143b73 60%,#1d6fe0 130%);color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-120px;right:-90px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(116,179,255,.25),transparent 70%)"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:84px 28px 90px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+
+      <!-- left info -->
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#74b3ff;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+          <span style="width:24px;height:2px;background:#74b3ff"></span> Ответим на ваши вопросы
+        </div>
+        <h2 style="font-size:42px;line-height:1.08;font-weight:800;letter-spacing:-1px;margin-bottom:18px">Напишите нам</h2>
+        <p style="font-size:17px;line-height:1.6;color:#cfe0f5;max-width:440px;margin-bottom:32px">Проконсультируем, проведём аудит и составим для вас персональное предложение по росту клиники.</p>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="flex:0 0 auto;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#74b3ff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            </span>
+            <div>
+              <div style="font-size:12.5px;color:#9fb4d4">Телефон</div>
+              <a href="tel:+74950155235" style="font-size:18px;font-weight:800;color:#fff">+7 (495) 015-5235</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="flex:0 0 auto;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#74b3ff" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+            </span>
+            <div>
+              <div style="font-size:12.5px;color:#9fb4d4">E-mail</div>
+              <div style="font-size:18px;font-weight:800;color:#fff">hello&#64;medsprint.ru</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="flex:0 0 auto;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#74b3ff" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <div style="font-size:12.5px;color:#9fb4d4">Адрес</div>
+              <div style="font-size:16px;font-weight:700;color:#fff">115035, Москва, ул. Садовническая наб. 9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- form card -->
+      <form data-feedback style="background:#fff;border-radius:22px;padding:38px 36px;color:#102747;box-shadow:0 30px 70px rgba(6,20,45,.35)">
+        <div data-feedback-fields style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:#56688a;margin-bottom:7px">Ваше имя</label>
+            <input name="name" required placeholder="Как к вам обращаться" style="width:100%;border:1.5px solid #e3eaf5;border-radius:11px;padding:14px 16px;font-family:inherit;font-size:15px;color:#102747;background:#f8fafd" style-focus="border-color:#1d6fe0;background:#fff;outline:none" />
+          </div>
+          <div>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:#56688a;margin-bottom:7px">Телефон</label>
+            <input name="phone" type="tel" required placeholder="+7 (___) ___-__-__" style="width:100%;border:1.5px solid #e3eaf5;border-radius:11px;padding:14px 16px;font-family:inherit;font-size:15px;color:#102747;background:#f8fafd" style-focus="border-color:#1d6fe0;background:#fff;outline:none" />
+          </div>
+          <div>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:#56688a;margin-bottom:7px">Сообщение <span style="font-weight:500;color:#9fb4d4">(необязательно)</span></label>
+            <textarea name="message" rows="3" placeholder="Коротко о задаче" style="width:100%;border:1.5px solid #e3eaf5;border-radius:11px;padding:14px 16px;font-family:inherit;font-size:15px;color:#102747;background:#f8fafd;resize:vertical" style-focus="border-color:#1d6fe0;background:#fff;outline:none"></textarea>
+          </div>
+          <button type="submit" style="width:100%;background:#1d6fe0;color:#fff;border:none;border-radius:11px;padding:16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:4px" style-hover="background:#155bc0">Отправить заявку</button>
+          <p style="font-size:12px;line-height:1.5;color:#9fb4d4;text-align:center;margin-top:2px">Нажимая кнопку, вы соглашаетесь с <a href="#" style="color:#1d6fe0;text-decoration:underline">политикой конфиденциальности</a> и обработкой персональных данных.</p>
+        </div>
+
+        <div data-feedback-success style="display:none;text-align:center;padding:30px 10px">
+          <div style="width:72px;height:72px;border-radius:50%;background:#eafaf3;display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div style="font-size:22px;font-weight:800;color:#0a1f3d;margin-bottom:8px">Спасибо за заявку!</div>
+          <p style="font-size:15px;line-height:1.6;color:#56688a">Мы свяжемся с вами в ближайшее рабочее время и подготовим предложение.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer style="background:#0a1f3d;color:#9fb4d4">
+    <div style="max-width:1280px;margin:0 auto;padding:72px 28px 36px">
+      <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px">
+
+        <!-- brand + legal + socials -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+            <img src="assets/medsprint-logo.png" alt="МедСпринт" style="height:38px;width:auto;display:block" />
+            <span style="font-size:11.5px;font-weight:600;color:#7d93b0;letter-spacing:.4px;text-transform:uppercase;line-height:1.25;max-width:92px">медицинский маркетинг</span>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:#7d93b0;max-width:300px;margin-bottom:22px">Комплексный мультиканальный маркетинг для медицины. Более 12 лет приводим пациентов в клиники, аптеки и салоны.</p>
+
+          <!-- заявка + messengers -->
+          <a href="#feedback" style="display:inline-flex;align-items:center;gap:10px;background:#1d6fe0;color:#fff;border-radius:10px;padding:14px 24px;font-size:14.5px;font-weight:700;margin-bottom:22px" style-hover="background:#3b86f0">Оставить заявку</a>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+            <a href="#" title="WhatsApp" style="width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center" style-hover="opacity:.85">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.18c-.25.69-1.46 1.32-2 1.36-.51.05-.99.23-3.35-.7-2.83-1.11-4.63-3.99-4.77-4.18-.14-.18-1.14-1.52-1.14-2.9s.72-2.06 .98-2.34c.25-.28.55-.35.74-.35l.53.01c.17 0 .4-.06.62.48.25.6.85 2.07.92 2.22.07.14.12.31.02.49-.09.18-.14.29-.28.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.18.69-.8.87-1.08.18-.28.36-.23.61-.14.25.09 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.66-.18 1.35Z"/></svg>
+            </a>
+            <a href="#" title="Telegram" style="width:38px;height:38px;border-radius:50%;background:#229ed9;display:flex;align-items:center;justify-content:center" style-hover="opacity:.85">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.5 18.9 19.3c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.97 13.4l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5L20.63 3.1c.84-.31 1.57.2 1.31 1.4Z"/></svg>
+            </a>
+            <a href="#" title="ВКонтакте" style="width:38px;height:38px;border-radius:50%;background:#0077ff;display:flex;align-items:center;justify-content:center" style-hover="opacity:.85">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12.8 16.4c-5.2 0-8.4-3.6-8.5-9.6h2.6c.1 4.4 2 6.2 3.6 6.6V6.8h2.5v3.7c1.5-.2 3.1-1.9 3.6-3.7h2.5c-.4 2.2-2.1 3.9-3.3 4.6 1.2.6 3.1 2 3.9 4.2h-2.7c-.6-1.7-2-3-3.5-3.2v3.2h-.3Z"/></svg>
+            </a>
+            <a href="#" title="Max" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2D7DFF 0%,#7A4DFF 55%,#A93BFF 100%)" style-hover="opacity:.85">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 18V7.2c0-.5.6-.75.96-.4L12 12.6l6.04-5.8c.36-.35.96-.1.96.4V18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- services menu -->
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px">Услуги</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px">
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Разработка сайтов</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">SEO-продвижение</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Контекстная реклама</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Быстрое SEO в ТОП-10</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Нейропродавец (ИИ)</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Медицинский копирайтинг</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Готовый сайт за 30 дней</a></li>
+          </ul>
+        </div>
+
+        <!-- company menu -->
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px">Компания</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px">
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Кейсы</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Блог</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">О нас</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Контакты</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Вакансии</a></li>
+            <li><a href="#" style="color:#9fb4d4" style-hover="color:#fff">Акции</a></li>
+          </ul>
+        </div>
+
+        <!-- реквизиты -->
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px">Реквизиты</div>
+          <div style="font-size:14px;line-height:1.85;color:#9fb4d4">
+            ООО «МедСпринт»<br>
+            ИНН 7700000000 · ОГРН 0000000000000<br>
+            Юр. адрес: 115035, Москва,<br>ул. Садовническая наб. 9
+          </div>
+        </div>
+
+      </div>
+
+      <!-- bottom bar -->
+      <div style="margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div style="font-size:13.5px;color:#7d93b0">© 2018 - 2026. Агентство медицинского маркетинга «МедСпринт»</div>
+        <div style="display:flex;gap:24px;font-size:13.5px">
+          <a href="#" style="color:#7d93b0" style-hover="color:#fff">Политика конфиденциальности</a>
+          <a href="#" style="color:#7d93b0" style-hover="color:#fff">Карта сайта</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>
